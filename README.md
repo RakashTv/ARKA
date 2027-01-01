@@ -1,66 +1,65 @@
-# CKR v1.2– Centrum Kontroli Rodzicielskiej
+# ARKA 2.0 – Centrum Kontroli Rodzicielskiej (dawniej CKR)
 
-Lokalne, bezpieczne i niezwykle lekkie narzędzie dla systemu Windows do zarządzania czasem dzieci przed komputerem.
+Lokalne, bezpieczne i lekkie narzędzie dla systemu Windows do zarządzania czasem dzieci przed komputerem – z aplikacją dla rodzica na telefon z Androidem i na komputer.
 
-W przeciwieństwie do oficjalnych rozwiązań firmy Microsoft, CKR działa na tradycyjnych kontach lokalnych. Nie wymaga zakładania dzieciom adresów e-mail, kont online ani podpinania kart płatniczych.
+W przeciwieństwie do oficjalnych rozwiązań firmy Microsoft, ARKA działa na tradycyjnych **kontach lokalnych**. Nie wymaga zakładania dzieciom adresów e-mail, kont online ani podpinania kart płatniczych.
+
+> **ARKA to następca CKR v1.2.** Program został napisany od nowa (w języku Rust): ma nowy wygląd, aplikację rodzica na telefon i dużo więcej zabezpieczeń.
+
+---
 
 ## 🌟 Najważniejsze zalety
 
-- **100% Prywatności (Offline)** – Program nie łączy się z internetem. Żadne dane o aktywności Twojego dziecka nie są wysyłane do chmury.
-- **Rozwiązania Systemowe** – Narzędzie bazuje na wbudowanych mechanizmach bezpieczeństwa systemu Windows, dzięki czemu działa stabilnie i nie obciąża komputera.
-- **Brak ukrytych opłat** – Całkowicie darmowy program bez reklam, subskrypcji i zbędnych wymagań.
-- **Dwa poziomy zabezpieczeń** – Pozwala na ustawienie sztywnych ram godzinowych oraz dziennego limitu minut.
-- **Usługa systemowa** – Kontroler czasu działa w tle jako usługa Windows, niewidoczna dla dziecka i odporna na zamknięcie z poziomu Menedżera zadań.
+- **Prywatność – bez chmury.** Żadne dane o aktywności dziecka nie trafiają na serwery zewnętrzne. Komputer dziecka rozmawia wyłącznie z urządzeniami rodzica w **domowej sieci**, a cała komunikacja jest szyfrowana.
+- **Rozwiązania systemowe.** ARKA korzysta z wbudowanych mechanizmów Windows (usługa systemowa, zasady systemu, AppLocker, Zapora Windows, oficjalne zasady przeglądarek). Bez sterowników i ukrytych sztuczek.
+- **Aplikacja rodzica** na telefon (Android) i na komputer. Kilku rodziców naraz, urządzenia wykrywają się same.
+- **Bez opłat.** Całkowicie darmowy program, bez reklam i subskrypcji.
+- **Odporna na obejście.** Licznik czasu działa jako usługa Windows: przetrwa restart, zamknięcie okienka i tryb awaryjny. Próby obejścia zasad trafiają do rodzica jako alerty.
 
-## 🛠️ Jak to działa?
+## 🛠️ Co potrafi
 
-- **Sztywne ramy godzinowe (Bloki)** – Określasz przedziały czasu, w których dziecko może się zalogować (np. 7:00-12:00 oraz 15:00-21:00). Poza tymi godzinami system Windows nie pozwoli na wejście na konto, a trwające sesje zostaną przerwane.
-- **Dzienny licznik czasu** – Usługa działająca w tle zlicza minuty spędzone przy komputerze. Po wyczerpaniu limitu program automatycznie wyloguje użytkownika lub wyłączy komputer.
-- **Prosta konfiguracja** – Wszystkie ustawienia zmienisz wygodnie w menu programu, bez zaglądania do plików systemowych.
+**Czas przy komputerze**
+- dzienny limit (osobno na dni robocze i weekend) oraz godziny bez komputera,
+- licznik zapisywany na bieżąco – restart komputera niczego nie zeruje, nowy dzień zaczyna się o północy,
+- po czasie: wylogowanie albo wyłączenie komputera (z ostrzeżeniem),
+- włączenie komputera poza zasadami → pytanie do telefonu rodzica o zgodę.
 
-## 🚀 Instrukcja instalacji i uruchomienia
+**Z telefonu rodzica**
+- dodaj/odbierz czas, zgoda na korzystanie (30 min, 1 h, 2 h, do północy), blokada, wylogowanie, wyłączenie, restart, wiadomość do dziecka,
+- prośby i wiadomości od dziecka, powiadomienia o ruchach dziecka,
+- **kod awaryjny**: 9 cyfr liczonych w telefonie bez internetu – działa tylko na wybranym komputerze i koncie, tylko danego dnia i tylko raz,
+- aplikacja chroniona 6-cyfrowym PIN-em lub odciskiem palca; tym samym PIN-em rodzic doda czas bezpośrednio przy komputerze dziecka.
 
-### Krok 1: Wymagania wstępne
+**Blokady** (każda osobno, z opisem „co to zmieni?”)
+- instalowanie i uruchamianie nowych programów, Sklep Microsoft, PowerShell, skrypty, Menedżer zadań, rejestr, wiersz polecenia, Panel sterowania, Win+R, pendrive'y, zmiana proxy,
+- lista zablokowanych programów i stron, dozwolone foldery i zaufane programy (Chrome, Firefox, OneDrive),
+- blokada VPN-ów, proxy i Tora.
 
-Program współpracuje wyłącznie z **kontami lokalnymi** w systemie Windows. Przed uruchomieniem upewnij się, że Twoje dziecko korzysta z konta lokalnego bez uprawnień administratora.
+**Kontrola treści portali** (można wyłączyć)
+- historia kanałów i kont, które dziecko ogląda na YouTube, TikToku, Instagramie, Facebooku, Twitchu, Kicku, X, Reddicie, Pintereście, Threads, Vimeo i Dailymotion, oraz lista odwiedzanych stron i wyszukiwań,
+- blokada pojedynczych kanałów i słów – zamiast blokować cały YouTube czy TikTok,
+- rozszyfrowywane są **wyłącznie** portale z listy (certyfikat ARKA z ograniczeniem nazw jest nieważny dla banku, poczty czy e-dziennika); dziecko widzi w okienku ARKA informację, że portale są nadzorowane.
 
-### Krok 2: Pobranie plików
+## 🚀 Instalacja
 
-Pobierz **oba pliki** z sekcji wydań (Releases):
+**Wymagania:** Windows 10 lub 11, konto dziecka **lokalne i bez uprawnień administratora**, telefon z Androidem 8+ (64-bit) dla aplikacji rodzica.
 
-- `CKR.exe` – główny program konfiguracyjny
-- `TimeTrackerService.exe` – usługa systemowa monitorująca czas
+1. Pobierz z sekcji **Releases** plik `ARKA-Instalator.exe` (i `ARKA-Rodzic.apk` na telefon).
+2. **Komputer dziecka:** uruchom instalator ze swojego konta administratora → „KOMPUTER DZIECKA”. W panelu ARKA wybierz konto dziecka, ustaw czas i blokady, a w „Urządzenia rodzica” wyświetl kod parowania.
+3. **Telefon rodzica:** zainstaluj `ARKA-Rodzic.apk` (zezwól na instalację z tego źródła), ustaw PIN i wpisz kod parowania. Jeden kod działa 10 minut dla wszystkich urządzeń rodzica.
+4. **Komputer rodzica (opcjonalnie):** ten sam instalator → „KOMPUTER RODZICA”.
 
-Umieść oba pliki w **tym samym folderze** (np. `C:\CKR`).
+Aktualizacja: uruchom nowy instalator na komputerze dziecka – ustawienia i parowanie zostają.
 
-### Krok 3: Uruchomienie instalatora
+## ⚠️ Antywirusy i SmartScreen
 
-1. Kliknij na plik `CKR.exe` **PRAWYM PRZYCISKIEM MYSZY** i wybierz **„Uruchom jako administrator”**.
-2. W menu wybierz opcję **1 – Instalator systemu kontroli rodzicielskiej**.
-3. Wskaż konto dziecka, dla którego ma działać kontrola.
-4. Instalator automatycznie:
-   - utworzy bezpieczny katalog `C:\ProgramData\CKR`,
-   - zapisze domyślne ustawienia (bloki: 8–12 i 16–20, limit: 120 minut, akcja: wylogowanie),
-   - skopiuje `TimeTrackerService.exe`,
-   - zabezpieczy folder przed dostępem dziecka,
-   - zainstaluje i uruchomi usługę `CKR_TimeTracker`.
+ARKA jest napisana w Rust i korzysta tylko z oficjalnych mechanizmów Windows. Mimo to:
 
-Po zakończeniu instalacji usługa będzie działać automatycznie przy każdym starcie systemu.
+- dopóki pliki nie mają podpisu cyfrowego, **Windows SmartScreen** może pokazać ostrzeżenie: kliknij „Więcej informacji” → „Uruchom mimo to”,
+- niektóre programy antywirusowe (np. te, które same rozszyfrowują ruch) mogą zgłaszać filtr treści portali. Windows Defender zwykle tego nie robi. W razie zgłoszenia przywróć plik w historii ochrony i dodaj go do wyjątków albo wyłącz „Kontrolę treści portali” w zakładce BLOKADY.
 
-### Krok 4: Dostosowanie ustawień
-
-Aby zmienić ramy godzinowe, limit minut lub akcję, uruchom ponownie `CKR.exe` jako administrator i skorzystaj z opcji **2–4** w menu. Program sam zapisze zmiany i zrestartuje usługę.
-
-## ⚠️ Ważne informacje dotyczące Antywirusów (False Positive)
-
-Pliki wykonywalne programu (`.exe`) zostały stworzone przy użyciu narzędzi do automatyzacji Windows. Z tego powodu niektóre programy antywirusowe (w tym Windows Defender) mogą błędnie oznaczyć program jako zagrożenie (tzw. fałszywy alarm).
-
-**Program jest w 100% bezpieczny** i nie zawiera żadnego złośliwego kodu. Jeśli Twój antywirus zablokuje uruchomienie:
-
-1. Wejdź w **historię ochrony** swojego programu antywirusowego.
-2. Znajdź zablokowany plik `CKR.exe` oraz `TimeTrackerService.exe`.
-3. Wybierz opcję **„Zezwól na urządzeniu”** lub dodaj pliki do **wykluczeń**.
+Sumy kontrolne plików są w `SHA256.txt` przy każdym wydaniu.
 
 ## 📄 Licencja
 
-Program udostępniany jest bezpłatnie do użytku osobistego i domowego. Modyfikowanie kodu źródłowego oraz redystrybucja zmienionych wersji są surowo zabronione. Pełną treść warunków znajdziesz w pliku `LICENSE.md`.
+Program udostępniany jest bezpłatnie do użytku osobistego i domowego. Modyfikowanie kodu źródłowego oraz redystrybucja zmienionych wersji są zabronione. Pełną treść warunków znajdziesz w pliku [LICENSE.md](LICENSE.md).
